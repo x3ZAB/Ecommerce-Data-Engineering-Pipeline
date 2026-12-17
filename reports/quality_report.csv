@@ -1,0 +1,10 @@
+Rule,Failed Rows
+Missing Invoice,0
+Missing Customer ID,0
+Missing Stock Code,0
+Invalid Price,0
+Invalid Quantity,0
+Invalid Date,0
+Duplicate Rows,0
+Missing Exchange Rates,0
+Duplicate Currency Dates,0

@@ -1,0 +1,7 @@
+pandas
+numpy
+requests
+openpyxl
+pyarrow
+SQLAlchemy
+psycopg2-binary

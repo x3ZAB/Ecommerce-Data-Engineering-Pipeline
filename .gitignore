@@ -1,0 +1,33 @@
+# PostgreSQL
+database/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Environment variables
+.env
+.env.*
+
+# VS Code
+.vscode/
+*.session.sql
+
+# Logs
+logs/
+*.log
+
+# Data Lake
+data/Bronze/
+data/Silver/
+data/gold/
+data/quarantine/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Operating System
+.DS_Store
+Thumbs.db
