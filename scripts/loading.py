@@ -1,17 +1,34 @@
 import pandas as pd
+import os
 from pathlib import Path
 from sqlalchemy import create_engine, text
+from dotenv import load_dotenv
 
 base = Path(__file__).resolve().parent.parent
 
+load_dotenv(base / ".env")
+
 engine = create_engine(
-    "postgresql+psycopg2://ahmed@/ecommerce_dw",
+    "postgresql+psycopg2://",
     connect_args={
-        "host": str(base / "database/postgres"),
-        "port": 5433
+        "host": os.getenv("DB_HOST"),
+        "port": int(os.getenv("DB_PORT")),
+        "dbname": os.getenv("DB_NAME"),
+        "user": os.getenv("DB_USER"),
+        "password": os.getenv("DB_PASSWORD")
     }
 )
 
+
+def create_tables():
+
+    with open(base / "sql/schema.sql", encoding="utf-8") as file:
+        sql = file.read()
+
+    with engine.begin() as conn:
+        conn.exec_driver_sql(sql)
+
+    print("Tables Created Successfully")
 
 def load_dimensions(df, conn):
 
@@ -213,6 +230,8 @@ def show_counts(conn):
 
 def load_data(df):
 
+    create_tables()
+
     with engine.begin() as conn:
 
         load_dimensions(df, conn)
@@ -224,7 +243,6 @@ def load_data(df):
         show_counts(conn)
 
     print("Loading Completed Successfully")
-
 
 if __name__ == "__main__":
 

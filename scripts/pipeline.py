@@ -8,6 +8,17 @@ from transformation import transform_data
 from loading import load_data
 
 base = Path(__file__).resolve().parent.parent
+folders = [
+    "data/Bronze",
+    "data/Silver",
+    "data/gold",
+    "data/quarantine",
+    "logs",
+    "reports"
+]
+
+for folder in folders:
+    (base / folder).mkdir(parents=True, exist_ok=True)
 
 
 def log(name, start, status):

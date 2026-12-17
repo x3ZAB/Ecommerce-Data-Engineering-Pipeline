@@ -269,91 +269,123 @@ All revenue results represent the selected seven-day sample.
 
 ## 12. Installation and Execution
 
-### Clone the repository
+### Prerequisites
+
+- Python 3.11 or later
+- PostgreSQL
+- Git
+- Internet connection for initial data ingestion
+
+### Step 1: Clone the repository
 
 ```bash
 git clone https://github.com/x3ZAB/Ecommerce-Data-Engineering-Pipeline.git
 cd Ecommerce-Data-Engineering-Pipeline
 ```
 
-### Create a virtual environment
+### Step 2: Create a virtual environment
 
 ```bash
 python -m venv .venv
+```
+
+Windows (PowerShell):
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Linux:
+
+```bash
 source .venv/bin/activate
-pip install -r requirements.txt
 ```
 
-### Create the required directories
+### Step 3: Install dependencies
 
 ```bash
-mkdir -p data/Bronze data/Silver data/gold data/quarantine logs reports
+python -m pip install -r requirements.txt
 ```
 
-### Prepare the dataset
+### Step 4: Create the PostgreSQL database
 
-Download and extract the Online Retail II dataset.
+Open PostgreSQL and execute:
 
-Place the Excel file at:
-
-```text
-data/Bronze/online_retail_II.xlsx
+```sql
+CREATE DATABASE ecommerce_dw;
 ```
 
-The repository includes a small sample for inspection.
-The reported results and loading tests require the original
-Excel file with the 15,000-row ingestion limit.
+### Step 5: Configure database credentials
 
-### Configure PostgreSQL
+Windows (PowerShell):
 
-The development environment uses:
+```powershell
+Copy-Item .env.example .env
+```
 
-| Setting | Value |
-|---|---|
-| Database | ecommerce_dw |
-| Port | 5433 |
-| Username | ahmed |
-| Connection | Local Unix socket |
-
-Create the database and configure the connection in
-scripts/loading.py according to your PostgreSQL environment.
-
-The following commands assume the development socket path
-and an existing running PostgreSQL server.
+Linux:
 
 ```bash
-createdb -h "$PWD/database/postgres" -p 5433 -U ahmed ecommerce_dw
+cp .env.example .env
 ```
 
-Create the tables:
+Edit the .env file using your PostgreSQL credentials.
 
-```bash
-psql -h "$PWD/database/postgres" -p 5433 -U ahmed -d ecommerce_dw -f sql/schema.sql
+```env
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=ecommerce_dw
+DB_USER=postgres
+DB_PASSWORD=your_password
 ```
 
-### Run the complete pipeline
+Never commit your .env file.
+
+### Step 6: Run the pipeline
 
 ```bash
 python scripts/pipeline.py
 ```
 
-### Run tests
+The pipeline automatically:
+
+- Creates required directories.
+- Downloads the original dataset if missing.
+- Retrieves exchange rates.
+- Cleans and validates data.
+- Creates missing database tables.
+- Loads the data warehouse.
+- Generates quality reports and execution logs.
+
+### Step 7: Run tests
 
 ```bash
 python scripts/test_incremental.py
 python scripts/test_loading.py
 ```
 
-### Run business queries
+### Step 8: Execute business queries
+
+Using the example PostgreSQL configuration:
 
 ```bash
-psql -h "$PWD/database/postgres" -p 5433 -U ahmed -d ecommerce_dw -f sql/business_queries.sql
+psql -h localhost -p 5432 -U postgres -d ecommerce_dw -f sql/business_queries.sql
 ```
 
-### View execution logs
+Adjust the connection settings to match your environment.
+
+### Step 9: View execution logs
+
+Linux:
 
 ```bash
 cat logs/pipeline.log
+```
+
+Windows (PowerShell):
+
+```powershell
+Get-Content logs/pipeline.log
 ```
 
 ## 13. Sample Data

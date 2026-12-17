@@ -5,3 +5,4 @@ openpyxl
 pyarrow
 SQLAlchemy
 psycopg2-binary
+python-dotenv

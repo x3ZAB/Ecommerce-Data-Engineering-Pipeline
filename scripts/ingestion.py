@@ -1,3 +1,5 @@
+import zipfile
+import io
 import pandas as pd
 import requests
 import json
@@ -11,10 +13,30 @@ bronze = BASE_DIR / "data" / "Bronze"
 
 def ingest_sales():
 
-    df = pd.read_excel(
-        bronze / "online_retail_II.xlsx",
-        nrows=15000
-    )
+    bronze.mkdir(parents=True, exist_ok=True)
+
+    file = bronze / "online_retail_II.xlsx"
+
+    if not file.exists():
+
+        print("Downloading Dataset...")
+
+        url = "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip"
+
+        response = requests.get(url, timeout=180)
+        response.raise_for_status()
+
+        with zipfile.ZipFile(io.BytesIO(response.content)) as zip_file:
+
+            for name in zip_file.namelist():
+
+                if name.lower().endswith(".xlsx"):
+                    file.write_bytes(zip_file.read(name))
+                    break
+
+        print("Dataset Downloaded Successfully")
+
+    df = pd.read_excel(file, nrows=15000)
 
     print("Sales Rows:", len(df))
 

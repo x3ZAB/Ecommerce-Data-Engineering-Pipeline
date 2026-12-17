@@ -31,3 +31,4 @@ data/quarantine/
 # Operating System
 .DS_Store
 Thumbs.db
+!.env.example
