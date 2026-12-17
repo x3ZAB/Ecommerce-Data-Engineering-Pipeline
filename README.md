@@ -9,7 +9,7 @@ rates into a PostgreSQL Data Warehouse.
 | Student Name | Student ID |
 |---|---|
 | أحمد محمود أحمد | 2024016017 |
-| أحمد أبو خنجر | Pending |
+| أحمد أبو خنجر | 2024022535 |
 
 **University:** Badr University in Assiut  
 **School:** Artificial Intelligence & Data Management  
